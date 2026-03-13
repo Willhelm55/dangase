@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Leaf Recipes</title>
+    <style>
+        :root { --leaf: #4CAF50; --sand: #fcfaf7; --text: #2d3436; }
+        body { margin: 0; background: var(--sand); color: var(--text); font-family: 'Georgia', serif; }
+
+        header {
+            background: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .menu span { margin-left: 25px; cursor: pointer; font-family: sans-serif; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+        .menu span:hover { color: var(--leaf); }
+
+        main { max-width: 800px; margin: 40px auto; padding: 20px; }
+        .tab { display: none; }
+        .tab.active { display: block; animation: slideUp 0.5s ease-out; }
+
+        .recipe-card { background: white; border-radius: 20px; overflow: hidden; margin-bottom: 30px; display: flex; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .recipe-info { padding: 30px; }
+        .badge { background: #e8f5e9; color: var(--leaf); padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h2 style="color: var(--leaf);">Green<span style="font-weight: 300;">Leaf</span></h2>
+        <div class="menu">
+            <span onclick="switchTab('feed')">Recipes</span>
+            <span onclick="switchTab('kitchen')">The Kitchen</span>
+        </div>
+    </header>
+
+    <main>
+        <div id="feed" class="tab active">
+            <h1 style="margin-bottom: 40px;">Fresh This Morning</h1>
+            <div class="recipe-card">
+                <div style="width: 200px; background: url('Avocado Sunrise Toast.jpg'); background-size: cover; background-position: center;"></div>
+                <div class="recipe-info">
+                    <span class="badge">Healthy</span>
+                    <h3>Avocado Sunrise Toast</h3>
+                    <p>A simple blend of sourdough, ripe avocados, and chili flakes.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="kitchen" class="tab">
+            <h1>Inside the Kitchen</h1>
+            <p>Our philosophy is simple: seasonal ingredients and zero waste. We believe cooking should be as relaxing as eating.</p>
+        </div>
+    </main>
+
+    <script>
+        function switchTab(name) {
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            document.getElementById(name).classList.add('active');
+        }
+    </script>
+</body>
+</html>
